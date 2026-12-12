@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MRM · IPD Admissions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<!-- Icon sprite: referenced with <svg class="i"><use href="#name"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><rect x="7" y="14" width="10" height="6" rx="1"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol>
+  <symbol id="ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m6.5 6.5 11 11"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></symbol>
+  <symbol id="ref" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></symbol>
+  <symbol id="card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M4 15h16M10 4v16M15 4v16"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="hist" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6M4 4v4.6h4.6M12 8v4l3 2"/></symbol>
+</svg>
+
+<nav class="review g" aria-label="Screens">
+  <b>Screen</b>
+  <a href="opd-visits.html">OPD Visits</a>
+  <a href="ipd-admissions.html" aria-current="page">IPD Admissions</a>
+  <a href="doctor-desk-queue.html">Doctor Desk · Queue</a>
+  <a href="doctor-desk-patient.html">Doctor Desk · Patient</a>
+  <small>UI refresh: same fields and flows. Sample patients from staging.</small>
+</nav>
+
+<header class="appbar g">
+  <button class="ib" aria-label="Menu"><svg class="i" style="width:22px;height:22px"><use href="#menu"/></svg></button>
+  <span class="brand">MRM</span>
+  <span class="mod">Admissions</span>
+  <span class="ctr">Beas Hospital IPD Registration · IPD-Registration BS</span>
+  <span class="mic"><span><svg class="i"><use href="#mic"/></svg></span></span>
+  <span class="user">Sarika Arora [MRM_ADM]</span>
+  <button class="ib" aria-label="Apps"><svg class="i"><use href="#grid"/></svg></button>
+</header>
+
+<main id="ipd" class="g">
+  <div class="actbar">
+    <button class="btn ghost"><svg class="i"><use href="#note"/></svg>Remarks</button><span class="vs"></span>
+    <button class="btn ghost"><svg class="i"><use href="#check"/></svg>Show Approvals</button>
+    <span class="sp"></span>
+    <button class="btn pri"><svg class="i"><use href="#plus"/></svg>Add Next Admission</button>
+  </div>
+  <div class="stackv">
+    <section class="card prof" aria-label="Patient profile">
+      <div class="ph"><div class="av">NB</div><small>Photo dt: 14 Jan 2025</small></div>
+      <div class="who"><h1>Neeraj Bharti</h1><span class="cr">NB129</span></div>
+      <div class="kv"><span class="k">Gender</span><span class="v">Male</span></div>
+      <div class="kv"><span class="k">Age</span><span class="v">18-Oct-1976<small>50 yrs 1 mth</small></span></div>
+      <div class="kv"><span class="k">Marital status</span><span class="v">Married</span></div>
+      <div class="kv"><span class="k">Mobile</span><span class="v nowrap">8146615187</span></div>
+      <div class="kv"><span class="k">Aadhaar</span><span class="v nowrap">××××××××1527</span></div>
+      <div class="kv addr"><span class="k">Address</span><span class="v" style="font-weight:400;font-size:13.5px">R-2337, Bal Sarai Khurd Dera Baba Jaimal Singh, Baba Bakala Tehsil, Amritsar, Punjab, India - 143204</span></div>
+      <button class="btn sm ve"><svg class="i"><use href="#edit"/></svg>View / Edit</button>
+    </section>
+
+    <section class="card">
+      <div class="ch"><h2>Current admission</h2><span class="sp"></span>
+        <div class="bgrp" aria-label="Print stickers"><button class="btn"><svg class="i"><use href="#print"/></svg>Small Sticker</button><button class="btn"><svg class="i"><use href="#print"/></svg>File Sticker</button></div>
+        <span class="vsep"></span>
+        <button class="btn"><svg class="i"><use href="#edit"/></svg>Edit</button>
+        <button class="btn danger"><svg class="i"><use href="#ban"/></svg>Cancel</button>
+        <button class="btn pri"><svg class="i"><use href="#save"/></svg>Save Admission</button>
+      </div>
+      <div class="vd ipd">
+        <section class="subsec">
+          <h3 class="sh">Admission</h3>
+          <div class="frow c4">
+            <div class="f"><label>Patient Category <span class="req">*</span><svg class="i"><use href="#search"/></svg></label><div class="in">Dera Residents</div></div>
+            <div class="f"><label>Admission File Type <span class="req">*</span><svg class="i"><use href="#search"/></svg></label><div class="in">General</div></div>
+            <div class="f"><label>Admission DateTime <span class="req">*</span></label><div class="in nowrap">23 Nov 2026 15:15<svg class="i"><use href="#cal"/></svg></div></div>
+            <div class="f"><label>File Number</label><div class="in ro">101131</div></div>
+          </div>
+          <div class="frow c4">
+            <div class="f"><label>Next Of Kin</label><div class="in">Veenita Bhaerti</div></div>
+            <div class="f"><label>Relation Of Kin ID <svg class="i"><use href="#search"/></svg></label><div class="in">Wife</div></div>
+            <div class="f"><label>Phone Of Kin</label><div class="in empty">—</div></div>
+            <div class="f"><label>Referral</label><label class="chk"><input type="checkbox" checked disabled> Is Dera referred</label></div>
+          </div>
+          <div class="frow c4">
+            <div class="f"><label>Nationality <span class="req">*</span><svg class="i"><use href="#search"/></svg></label><div class="in">Indian</div></div>
+            <div class="f"><label>Religion <svg class="i"><use href="#search"/></svg></label><div class="in empty">Select</div></div>
+            <div class="s2 blank"></div>
+          </div>
+          <div class="frow c4" style="border-bottom:0">
+            <div class="f"><label>Patient Occupation <svg class="i"><use href="#search"/></svg></label><div class="in">SEWADAR</div></div>
+            <div class="f"><label>Father Occupation <svg class="i"><use href="#search"/></svg></label><div class="in empty">Select</div></div>
+            <div class="f"><label>Spouse Occupation <svg class="i"><use href="#search"/></svg></label><div class="in">SEWADAR</div></div>
+            <div class="f"><label>Mother Occupation <svg class="i"><use href="#search"/></svg></label><div class="in empty">Select</div></div>
+          </div>
+        </section>
+
+        <section class="subsec">
+          <h3 class="sh">Ward &amp; Bed</h3>
+        <div class="tw"><table class="ward">
+          <thead><tr><th class="num">#</th><th>Ward <span style="color:var(--crit)">*</span></th><th>Speciality <span style="color:var(--crit)">*</span></th><th>In Dtm</th><th>Bed No</th><th>Transfer Out Dtm</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td class="num">1</td><td><div class="in">CCU</div></td><td><div class="in">Surgical</div></td><td class="nowrap">23 Nov 2026 15:15</td><td><div class="in empty">—</div></td><td><div class="in empty">—<svg class="i"><use href="#cal"/></svg></div></td><td></td></tr>
+            <tr><td class="num">2</td><td><div class="in">General Male</div></td><td><div class="in">Surgical</div></td><td><div class="in empty">—<svg class="i"><use href="#cal"/></svg></div></td><td><div class="in empty">—</div></td><td><div class="in empty">—<svg class="i"><use href="#cal"/></svg></div></td><td><div class="acts"><button class="btn sm sq" aria-label="Transfer out"><svg class="i"><use href="#out"/></svg></button><button class="btn sm sq danger" aria-label="Remove"><svg class="i"><use href="#trash"/></svg></button></div></td></tr>
+          </tbody>
+        </table></div>
+        <div style="padding:12px 16px;border-top:1px solid var(--line-2)"><button class="btn sm"><svg class="i"><use href="#plus"/></svg>Add ward</button></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="ch"><h2>Admission history</h2></div>
+      <div class="tw"><table>
+        <thead><tr><th class="num">#</th><th>Event</th><th>CR No</th><th>Admission Dtm</th><th>File No</th><th>Speciality</th><th>Discharge Dtm</th><th>Discharge Condition</th><th>Discharge Diagnosis</th><th>File Cate.</th><th>Is Insurance File</th><th>View</th><th>Action</th></tr></thead>
+        <tbody><tr><td class="num">1</td><td><span class="tag">BS-IPD</span></td><td><span class="cr">NB129</span></td><td class="nowrap">09 Jul 2020 10:52</td><td>101131</td><td>—</td><td class="nowrap">15 Jul 2020 17:00</td><td>Discharged</td><td>Anal Fistula</td><td>E</td><td>—</td><td>—</td><td><button class="btn sm"><svg class="i"><use href="#edit"/></svg>Edit</button></td></tr></tbody>
+      </table></div>
+    </section>
+  </div>
+</main>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
