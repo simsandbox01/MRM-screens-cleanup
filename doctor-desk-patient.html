@@ -76,15 +76,15 @@
         <div class="kc">None recorded</div>
       </section>
       <div class="savecol">
-        <span class="present">Present: 03:09 PM</span>
         <button class="btn pri" style="width:100%;justify-content:center"><svg class="i"><use href="#save"/></svg>Save</button>
+        <span class="present">Present: 03:09 PM</span>
       </div>
     </div>
 
     <div class="dd">
-      <section class="card">
+      <section class="card visit" data-sec="sym">
         <div class="ch"><h2>Today's visit</h2><span class="sp"></span>
-          <div class="tabs" role="tablist"><button role="tab" aria-selected="true">Symptoms</button><button role="tab">Investigations</button><button role="tab">Diagnosis</button><button role="tab">Allergies</button><button role="tab">Family History</button></div>
+          <div class="tabs" role="tablist"><button role="tab" data-sec="sym" aria-selected="true"><i></i>Symptoms</button><button role="tab" data-sec="inv"><i></i>Investigations</button><button role="tab" data-sec="dx"><i></i>Diagnosis</button><button role="tab" data-sec="alg"><i></i>Allergies</button><button role="tab" data-sec="fh"><i></i>Family History</button></div>
         </div>
         <div class="sym">
           <div>
@@ -103,10 +103,10 @@
         <div class="rtabs" role="tablist"><button role="tab" aria-selected="true">Last Visit</button><button role="tab">Latest Reports</button><button role="tab">Lab Reports</button><button role="tab">Radiology Reports</button></div>
         <div class="lv">
           <h3>Last visit: 23 Nov 2026</h3>
-          <div class="row"><span>Symptoms</span><span class="muted">—</span></div>
-          <div class="row"><span>Diagnosis</span><span class="muted">—</span></div>
-          <div class="row"><span>Allergies</span><span>No known allergies</span></div>
-          <div class="row" style="border-bottom:0"><span>Family history</span><span class="muted">No family medical history available for this patient.</span></div>
+          <div class="row" data-sec="sym"><span>Symptoms</span><span class="muted">—</span></div>
+          <div class="row" data-sec="dx"><span>Diagnosis</span><span class="muted">—</span></div>
+          <div class="row" data-sec="alg"><span>Allergies</span><span>No known allergies</span></div>
+          <div class="row" data-sec="fh" style="border-bottom:0"><span>Family history</span><span class="muted">No family medical history available for this patient.</span></div>
         </div>
       </section>
     </div>
