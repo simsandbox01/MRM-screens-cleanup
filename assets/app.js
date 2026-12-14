@@ -62,10 +62,11 @@
     draw();
   }
 
-  // Any tab strip — switch the selected tab
+  // Any tab strip — switch the selected tab. Section tabs (data-sec) also recolour their card.
   document.querySelectorAll('[role=tablist]').forEach((tl) => tl.addEventListener('click', (e) => {
     const b = e.target.closest('[role=tab]');
     if (!b) return;
     tl.querySelectorAll('[role=tab]').forEach((x) => x.setAttribute('aria-selected', x === b));
+    if (b.dataset.sec) tl.closest('.card').dataset.sec = b.dataset.sec;
   }));
 })();
