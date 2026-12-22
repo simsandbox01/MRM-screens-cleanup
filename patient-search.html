@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MRM · Patient Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-screen="psearch">
+<!-- Icon sprite: referenced with <svg class="i"><use href="#name"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><rect x="7" y="14" width="10" height="6" rx="1"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol>
+  <symbol id="ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m6.5 6.5 11 11"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></symbol>
+  <symbol id="ref" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></symbol>
+  <symbol id="card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M4 15h16M10 4v16M15 4v16"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="hist" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6M4 4v4.6h4.6M12 8v4l3 2"/></symbol>
+</svg>
+
+<nav class="review g" aria-label="Screens">
+  <b><a href="index.html" style="color:inherit;text-decoration:none">Screens</a></b>
+  <a href="opd-visits.html">OPD Visits</a>
+  <a href="ipd-admissions.html">IPD Admissions</a>
+  <a href="doctor-desk-queue.html">Doctor Desk · Queue</a>
+  <a href="doctor-desk-patient.html">Doctor Desk · Patient</a>
+  <a href="patient-search.html" aria-current="page">Patient Search</a>
+  <a href="opd-visits-passport-option.html">OPD Visits · Passport option</a>
+</nav>
+
+<header class="appbar g">
+  <button class="ib" aria-label="Menu"><svg class="i" style="width:22px;height:22px"><use href="#menu"/></svg></button>
+  <span class="brand">MRM</span>
+  <span class="mod" id="mod">OPD Visits</span>
+  <span class="ctr" id="ctr">Beas Hospital OPD Registration · OPD-Registration BS</span>
+  <span class="mic"><span><svg class="i"><use href="#mic"/></svg></span></span>
+  <span class="user">Sarika Arora [MRM_ADM]</span>
+  <button class="ib" aria-label="Apps"><svg class="i"><use href="#grid"/></svg></button>
+</header>
+
+<main id="psearch" class="g screen">
+  <div class="stackv" style="padding-top:12px">
+    <section class="card srch-card" data-mode="basic" aria-label="Search patients">
+      <div class="ch"><h2>Search patients</h2><span class="sp"></span>
+        <button class="btn" data-do="add"><svg class="i"><use href="#plus"/></svg>Add Patient</button>
+      </div>
+      <div class="search">
+        <div class="scan" tabindex="0"><svg class="i"><use href="#card"/></svg>Scan Smart Card</div>
+        <div class="f" data-f="cr"><label for="psCr">CR No</label><input id="psCr" class="in" style="font-weight:500" placeholder="e.g. SA302" value="SA302" autocomplete="off"></div>
+        <div class="f" data-f="fullname"><label for="psName">Full name</label><input id="psName" class="in" style="font-weight:500" placeholder="e.g. Sanya Sethi · % for any letters" autocomplete="off"></div>
+        <div class="sbtns"><button class="btn pri" data-do="search"><svg class="i"><use href="#search"/></svg>Search <kbd>Alt+Enter</kbd></button><button class="btn sq" data-do="reset" aria-label="Clear search"><svg class="i"><use href="#ref"/></svg></button><button class="btn" data-do="mode" aria-pressed="false" aria-controls="psAdv">Show Advanced Search</button></div>
+      </div>
+      <div class="cb advwrap" id="psAdv">
+        <div class="psgrid">
+          <div class="psrow srow">
+            <div class="pscell ed ac" data-ac="gender"><label class="k">Gender</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+            <label class="pscell type ed"><span class="k">Date of birth</span><span class="acin"><input class="v" type="text" placeholder="DD Mon YYYY" autocomplete="off"><svg class="i"><use href="#cal"/></svg></span></label>
+            <label class="pscell type ed"><span class="k">Age (± 2 yrs)</span><span class="acin"><input class="v" type="text" placeholder="Type age" autocomplete="off"></span></label>
+            <div class="pscell fill r1" aria-hidden="true"></div>
+            <label class="pscell type ed"><span class="k">Aadhaar no. (complete)</span><span class="acin"><input class="v" type="text" placeholder="12 digits" autocomplete="off"></span></label>
+            <label class="pscell type ed"><span class="k">Aadhaar no. (last 4)</span><span class="acin"><input class="v" type="text" placeholder="Last 4 digits" autocomplete="off"></span></label>
+            <label class="pscell type ed"><span class="k">PAN</span><span class="acin"><input class="v" type="text" placeholder="Type PAN" autocomplete="off"></span></label>
+            <label class="pscell type ed"><span class="k">Father</span><span class="acin"><input class="v" type="text" placeholder="Type name" autocomplete="off"></span></label>
+            <label class="pscell type ed"><span class="k">Mother</span><span class="acin"><input class="v" type="text" placeholder="Type name" autocomplete="off"></span></label>
+            <label class="pscell type ed"><span class="k">Spouse</span><span class="acin"><input class="v" type="text" placeholder="Type name" autocomplete="off"></span></label>
+            <label class="pscell type ed" data-f="phone"><span class="k">Phone no.</span><span class="acin"><input class="v" type="text" placeholder="Type phone" autocomplete="off"></span></label>
+            <label class="pscell type ed"><span class="k">DL #</span><span class="acin"><input class="v" type="text" placeholder="Type DL no." autocomplete="off"></span></label>
+            <label class="pscell type ed"><span class="k">Voter ID #</span><span class="acin"><input class="v" type="text" placeholder="Type voter ID" autocomplete="off"></span></label>
+            <label class="pscell type ed"><span class="k">Passport #</span><span class="acin"><input class="v" type="text" placeholder="Type passport no." autocomplete="off"></span></label>
+            <label class="pscell type ed s2"><span class="k">Unique addl. info</span><span class="acin"><input class="v" type="text" placeholder="Type info" autocomplete="off"></span></label>
+            <label class="pscell type ed"><span class="k">Address</span><span class="acin"><input class="v" type="text" placeholder="House, street, area" autocomplete="off"></span></label>
+            <div class="pscell ed ac" data-ac="country"><label class="k">Country</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+            <div class="pscell ed ac" data-ac="state"><label class="k">State</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+            <div class="pscell ed ac" data-ac="district"><label class="k">District</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+            <div class="pscell ed ac" data-ac="village"><label class="k">City / village</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+            <label class="pscell type ed"><span class="k">PIN</span><span class="acin"><input class="v" type="text" placeholder="6 digits" autocomplete="off"></span></label>
+            <div class="pscell ed ac" data-ac="staffh"><label class="k">Staff house no.</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+            <label class="pscell type ed"><span class="k">Old CR No.</span><span class="acin"><input class="v" type="text" placeholder="Type old CR" autocomplete="off"></span></label>
+            <label class="pscell type ed"><span class="k">List records count</span><span class="acin"><input class="v" type="text" placeholder="10" autocomplete="off" value="10"></span></label>
+            <div class="pscell ed"><span class="k">Use Soundex search</span><div class="psr"><label><input type="radio" name="sndx"> Yes</label><label><input type="radio" name="sndx" checked> No</label></div></div>
+            <div class="pscell fill r5" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card res-card" aria-label="Search results">
+      <div class="ch"><h2>Search results</h2><span class="n" id="resN" hidden>0</span><span class="sp"></span>
+        <div class="pager" aria-label="Pages"><button class="btn sm sq" disabled aria-label="First page"><svg class="i" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg></button><button class="btn sm sq" disabled aria-label="Previous page"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><span id="resPg">Page 1 of 1</span><button class="btn sm sq" disabled aria-label="Next page"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><button class="btn sm sq" disabled aria-label="Last page"><svg class="i" viewBox="0 0 24 24"><path d="m13 17 5-5-5-5M6 17l5-5-5-5"/></svg></button><span class="vsep"></span><label>Page size <span class="cr">10</span></label></div>
+      </div>
+      <div class="res-empty" id="resEmpty"><svg class="i"><use href="#search"/></svg><div><b>Find a patient</b><span>Scan a smart card, or type a CR No or full name and press Search. Use Advanced Search to look up by phone, ID or address.</span></div></div>
+      <div class="tw" id="resWrap" hidden><table class="res">
+        <thead><tr><th class="num">#</th><th>Patient</th><th>Gender</th><th>Age</th><th>Phone no</th><th>Patient ID</th><th>Person ID</th><th>Birth date</th><th>Aadhaar no</th><th>Father</th><th>Spouse</th><th>Address</th><th class="act">Action</th></tr></thead>
+        <tbody id="resBody"></tbody>
+      </table></div>
+    </section>
+  </div>
+</main>
+
+<!-- Add Patient: drawer from the right -->
+<div class="scrim" id="apScrim" hidden></div>
+<aside class="drawer" id="addPatient" role="dialog" aria-modal="true" aria-labelledby="apTitle" hidden>
+  <header class="dh"><div><h2 id="apTitle">Add patient</h2><span>New registration · fields marked <span class="req">*</span> are required</span></div><button class="ib dx" data-do="close" aria-label="Close"><svg class="i"><use href="#x"/></svg></button></header>
+  <div class="db">
+    <div class="dcol">
+      <section class="psgrid" aria-label="Primary information">
+        <h3 class="sh">Primary information</h3>
+        <div class="psrow c5 pinfo">
+            <div class="photo"><div class="nophoto"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>No photo</span></div><button class="btn sm" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Capture photo</button></div>
+            <label class="pscell type ed" data-f="first"><span class="k">First name <span class="req">*</span></span><span class="acin"><input class="v" type="text" placeholder="Type first name" autocomplete="off"></span></label>
+            <label class="pscell type ed"><span class="k">Middle name</span><span class="acin"><input class="v" type="text" placeholder="Type middle name" autocomplete="off"></span></label>
+            <label class="pscell type ed" data-f="last"><span class="k">Last name</span><span class="acin"><input class="v" type="text" placeholder="Type last name" autocomplete="off"></span></label>
+            <label class="pscell type ed"><span class="k">Twin #</span><span class="acin"><input class="v" type="text" placeholder="Type twin no." autocomplete="off"></span></label>
+            <div class="pscell ed ac" data-ac="gender"><label class="k">Gender <span class="req">*</span></label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+            <label class="pscell type ed" data-f="dob"><span class="k">Date of birth</span><span class="acin"><input class="v" type="text" placeholder="DD Mon YYYY" autocomplete="off"><svg class="i"><use href="#cal"/></svg></span></label>
+            <div class="pscell ro rohv s2"><span class="k">Calculated age</span><span class="v" id="apCalc">0 yrs 0 mth 0 days</span></div>
+            <div class="pscell ed ac" data-ac="pcountry"><label class="k">Phone country</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" value="India (+91)" data-val="India (+91)"><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+            <label class="pscell type ed" data-f="phone"><span class="k">Phone number</span><span class="acin"><input class="v" type="text" placeholder="Type phone" autocomplete="off"></span></label>
+            <div class="pscell ed"><span class="k">Is mobile?</span><div class="psr"><label><input type="radio" name="apMob"> Yes</label><label><input type="radio" name="apMob"> No</label><label><input type="radio" name="apMob"> NA</label></div></div>
+            <div class="pscell ed ac" data-ac="phrel"><label class="k">Phone of relation?</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+        </div>
+      </section>
+
+      <section class="psgrid" aria-label="Family details">
+        <h3 class="sh">Family details</h3>
+        <div class="psrow c5">
+          <div class="pscell ed ac" data-ac="profile"><label class="k">Father profile ID</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Search by ID or name" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+          <label class="pscell type ed"><span class="k">Father name (if no ID)</span><span class="acin"><input class="v" type="text" placeholder="Type name" autocomplete="off"></span></label>
+          <div class="pscell ed"><span class="k">Is father alive?</span><div class="psr"><label><input type="radio" name="apFa"> Yes</label><label><input type="radio" name="apFa"> No</label><label><input type="radio" name="apFa"> NA</label></div></div>
+          <div class="pscell ed ac" data-ac="profile"><label class="k">Mother profile ID</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Search by ID or name" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+          <label class="pscell type ed"><span class="k">Mother name (if no ID)</span><span class="acin"><input class="v" type="text" placeholder="Type name" autocomplete="off"></span></label>
+          <div class="pscell ed"><span class="k">Is mother alive?</span><div class="psr"><label><input type="radio" name="apMo"> Yes</label><label><input type="radio" name="apMo"> No</label><label><input type="radio" name="apMo"> NA</label></div></div>
+          <div class="pscell ed ac" data-ac="marital"><label class="k">Marital status</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+          <div class="pscell ed ac" data-ac="profile"><label class="k">Spouse profile ID</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Search by ID or name" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+          <label class="pscell type ed"><span class="k">Spouse name (if no ID)</span><span class="acin"><input class="v" type="text" placeholder="Type name" autocomplete="off"></span></label>
+          <div class="pscell ed"><span class="k">Is spouse alive?</span><div class="psr"><label><input type="radio" name="apSp"> Yes</label><label><input type="radio" name="apSp"> No</label><label><input type="radio" name="apSp"> NA</label></div></div>
+        </div>
+      </section>
+
+      <section class="psgrid" aria-label="Address">
+        <h3 class="sh">Address</h3>
+        <div class="psrow c5">
+          <div class="pscell ed"><span class="k">Area type?</span><div class="psr"><label><input type="radio" name="apArea" checked> Within area</label><label><input type="radio" name="apArea"> Out of area</label></div></div>
+          <label class="pscell type ed s2"><span class="k">Address line 1</span><span class="acin"><input class="v" type="text" placeholder="House no., street" autocomplete="off"></span></label>
+          <label class="pscell type ed s2"><span class="k">Address line 2</span><span class="acin"><input class="v" type="text" placeholder="Area, landmark" autocomplete="off"></span></label>
+          <label class="pscell type ed"><span class="k">Pin code</span><span class="acin"><input class="v" type="text" placeholder="6 digits" autocomplete="off"></span></label>
+          <div class="pscell ed ac" data-ac="village"><label class="k">Village</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+          <div class="pscell ro rohv"><span class="k">District</span><span class="v" id="apDist">—</span></div>
+          <div class="pscell ro rohv"><span class="k">State</span><span class="v" id="apState">—</span></div>
+          <div class="pscell ro rohv"><span class="k">Country</span><span class="v" id="apCountry">—</span></div>
+        </div>
+      </section>
+
+      <section class="psgrid" aria-label="Passport details">
+        <h3 class="sh">Passport details</h3>
+        <div class="psrow c5">
+          <label class="pscell type ed"><span class="k">Passport number</span><span class="acin"><input class="v" type="text" placeholder="Type passport no." autocomplete="off"></span></label>
+          <div class="pscell ed ac" data-ac="ptype"><label class="k">Passport type</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+          <label class="pscell type ed"><span class="k">Issue date</span><span class="acin"><input class="v" type="text" placeholder="DD Mon YYYY" autocomplete="off"><svg class="i"><use href="#cal"/></svg></span></label>
+          <label class="pscell type ed"><span class="k">Valid till</span><span class="acin"><input class="v" type="text" placeholder="DD Mon YYYY" autocomplete="off"><svg class="i"><use href="#cal"/></svg></span></label>
+          <div class="pscell ed ac" data-ac="country"><label class="k">Passport country</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+        </div>
+      </section>
+
+      <details class="psgrid extra" open>
+        <summary class="sh">Extra information<svg class="i"><use href="#chev"/></svg></summary>
+        <div class="psrow c5">
+          <label class="pscell type ed s2"><span class="k">Unique information</span><span class="acin"><input class="v" type="text" placeholder="Type unique information" autocomplete="off"></span></label>
+          <label class="pscell type ed s2"><span class="k">General remarks</span><span class="acin"><input class="v" type="text" placeholder="Type remarks" autocomplete="off"></span></label>
+          <label class="pscell type ed"><span class="k">Email</span><span class="acin"><input class="v" type="email" placeholder="name@example.com" autocomplete="off"></span></label>
+          <div class="pscell ed ac" data-ac="prel"><label class="k">Email of relation?</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+          <label class="pscell type ed"><span class="k">Marriage date</span><span class="acin"><input class="v" type="text" placeholder="DD Mon YYYY" autocomplete="off"><svg class="i"><use href="#cal"/></svg></span></label>
+          <label class="pscell type ed"><span class="k">Divorce date</span><span class="acin"><input class="v" type="text" placeholder="DD Mon YYYY" autocomplete="off"><svg class="i"><use href="#cal"/></svg></span></label>
+          <div class="pscell fill s2" aria-hidden="true"></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="dcol">
+      <section class="psgrid" aria-label="Other details">
+        <h3 class="sh">Other details</h3>
+        <div class="psrow c1">
+          <div class="pscell ed"><span class="k">Is new born?</span><div class="psr tri"><label><input type="radio" name="apNb"> Yes</label><label><input type="radio" name="apNb" checked> No</label></div></div>
+          <div class="pscell ed"><span class="k">New born by parent ID?</span><div class="psr tri"><label><input type="radio" name="apNbp"> Yes</label><label><input type="radio" name="apNbp" checked> No</label></div></div>
+          <label class="pscell type ed"><span class="k">Old CR #</span><span class="acin"><input class="v" type="text" placeholder="Type old CR no." autocomplete="off"></span></label>
+        </div>
+      </section>
+
+      <section class="psgrid" aria-label="Identity proof">
+        <h3 class="sh">Identity proof</h3>
+        <div class="psrow c2">
+          <label class="pscell type ed"><span class="k">DOB certificate no.</span><span class="acin"><input class="v" type="text" placeholder="Type certificate no." autocomplete="off"></span></label>
+          <label class="pscell type ed"><span class="k">Issuing authority</span><span class="acin"><input class="v" type="text" placeholder="Type authority" autocomplete="off"></span></label>
+          <label class="pscell type ed"><span class="k">Voter card number</span><span class="acin"><input class="v" type="text" placeholder="Type voter card no." autocomplete="off"></span></label>
+          <label class="pscell type ed"><span class="k">Issue date</span><span class="acin"><input class="v" type="text" placeholder="DD Mon YYYY" autocomplete="off"><svg class="i"><use href="#cal"/></svg></span></label>
+          <label class="pscell type ed"><span class="k">Driving licence no.</span><span class="acin"><input class="v" type="text" placeholder="Type DL no." autocomplete="off"></span></label>
+          <label class="pscell type ed"><span class="k">Valid up to</span><span class="acin"><input class="v" type="text" placeholder="DD Mon YYYY" autocomplete="off"><svg class="i"><use href="#cal"/></svg></span></label>
+          <div class="pscell ed ac sall" data-ac="country"><label class="k">Issuing country</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <footer class="df"><span class="dmsg" id="apMsg" role="alert"></span><button class="btn" data-do="close" type="button">Cancel</button><button class="btn pri" data-do="savepat" type="button"><svg class="i"><use href="#save"/></svg>Save Patient</button></footer>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span class="tic"><svg class="i"><use href="#check"/></svg></span>
+  <div><b id="toastT">Visit saved</b><span id="toastM"></span></div>
+  <button class="tx" type="button" aria-label="Dismiss"><svg class="i"><use href="#x"/></svg></button>
+
+
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
-<body>
+<body data-screen="ipd">
 <!-- Icon sprite: referenced with <svg class="i"><use href="#name"/></svg> -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
@@ -30,29 +30,32 @@
   <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
   <symbol id="grid" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M4 15h16M10 4v16M15 4v16"/></symbol>
   <symbol id="next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="hist" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6M4 4v4.6h4.6M12 8v4l3 2"/></symbol>
 </svg>
 
 <nav class="review g" aria-label="Screens">
-  <b>Screen</b>
+  <b><a href="index.html" style="color:inherit;text-decoration:none">Screens</a></b>
   <a href="opd-visits.html">OPD Visits</a>
   <a href="ipd-admissions.html" aria-current="page">IPD Admissions</a>
   <a href="doctor-desk-queue.html">Doctor Desk · Queue</a>
   <a href="doctor-desk-patient.html">Doctor Desk · Patient</a>
-  <small>UI refresh: same fields and flows. Sample patients from staging.</small>
+  <a href="patient-search.html">Patient Search</a>
+  <a href="opd-visits-passport-option.html">OPD Visits · Passport option</a>
 </nav>
 
 <header class="appbar g">
   <button class="ib" aria-label="Menu"><svg class="i" style="width:22px;height:22px"><use href="#menu"/></svg></button>
   <span class="brand">MRM</span>
-  <span class="mod">Admissions</span>
-  <span class="ctr">Beas Hospital IPD Registration · IPD-Registration BS</span>
+  <span class="mod" id="mod">OPD Visits</span>
+  <span class="ctr" id="ctr">Beas Hospital OPD Registration · OPD-Registration BS</span>
   <span class="mic"><span><svg class="i"><use href="#mic"/></svg></span></span>
   <span class="user">Sarika Arora [MRM_ADM]</span>
   <button class="ib" aria-label="Apps"><svg class="i"><use href="#grid"/></svg></button>
 </header>
 
-<main id="ipd" class="g">
+<main id="ipd" class="g screen">
   <div class="actbar">
     <button class="btn ghost"><svg class="i"><use href="#note"/></svg>Remarks</button><span class="vs"></span>
     <button class="btn ghost"><svg class="i"><use href="#check"/></svg>Show Approvals</button>
@@ -78,46 +81,40 @@
         <span class="vsep"></span>
         <button class="btn"><svg class="i"><use href="#edit"/></svg>Edit</button>
         <button class="btn danger"><svg class="i"><use href="#ban"/></svg>Cancel</button>
-        <button class="btn pri"><svg class="i"><use href="#save"/></svg>Save Admission</button>
+        <button class="btn pri" data-save="Admission saved" data-ref="File 101131" data-where="ward"><svg class="i"><use href="#save"/></svg>Save Admission</button>
       </div>
       <div class="vd ipd">
-        <section class="subsec">
+        <section class="psgrid" aria-label="Admission">
           <h3 class="sh">Admission</h3>
-          <div class="frow c4">
-            <div class="f"><label>Patient Category <span class="req">*</span><svg class="i"><use href="#search"/></svg></label><div class="in">Dera Residents</div></div>
-            <div class="f"><label>Admission File Type <span class="req">*</span><svg class="i"><use href="#search"/></svg></label><div class="in">General</div></div>
-            <div class="f"><label>Admission DateTime <span class="req">*</span></label><div class="in nowrap">23 Nov 2026 15:15<svg class="i"><use href="#cal"/></svg></div></div>
-            <div class="f"><label>File Number</label><div class="in ro">101131</div></div>
-          </div>
-          <div class="frow c4">
-            <div class="f"><label>Next Of Kin</label><div class="in">Veenita Bhaerti</div></div>
-            <div class="f"><label>Relation Of Kin ID <svg class="i"><use href="#search"/></svg></label><div class="in">Wife</div></div>
-            <div class="f"><label>Phone Of Kin</label><div class="in empty">—</div></div>
-            <div class="f"><label>Referral</label><label class="chk"><input type="checkbox" checked disabled> Is Dera referred</label></div>
-          </div>
-          <div class="frow c4">
-            <div class="f"><label>Nationality <span class="req">*</span><svg class="i"><use href="#search"/></svg></label><div class="in">Indian</div></div>
-            <div class="f"><label>Religion <svg class="i"><use href="#search"/></svg></label><div class="in empty">Select</div></div>
-            <div class="s2 blank"></div>
-          </div>
-          <div class="frow c4" style="border-bottom:0">
-            <div class="f"><label>Patient Occupation <svg class="i"><use href="#search"/></svg></label><div class="in">SEWADAR</div></div>
-            <div class="f"><label>Father Occupation <svg class="i"><use href="#search"/></svg></label><div class="in empty">Select</div></div>
-            <div class="f"><label>Spouse Occupation <svg class="i"><use href="#search"/></svg></label><div class="in">SEWADAR</div></div>
-            <div class="f"><label>Mother Occupation <svg class="i"><use href="#search"/></svg></label><div class="in empty">Select</div></div>
+          <div class="psrow">
+            <div class="pscell ed ac" data-ac="cat"><label class="k">Patient category <span class="req">*</span></label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" value="Dera Residents" data-val="Dera Residents"><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+            <div class="pscell ed ac" data-ac="ftype"><label class="k">Admission file type <span class="req">*</span></label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" value="General" data-val="General"><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+            <label class="pscell type ed"><span class="k">Admission date &amp; time <span class="req">*</span></span><span class="acin"><input class="v" type="text" placeholder="DD Mon YYYY HH:MM" autocomplete="off" value="23 Nov 2026 15:15"><svg class="i"><use href="#cal"/></svg></span></label>
+            <div class="pscell ro rohv"><span class="k">File number</span><span class="v">101131</span></div>
+            <label class="pscell type ed"><span class="k">Next of kin</span><span class="acin"><input class="v" type="text" placeholder="Type name" autocomplete="off" value="Veenita Bhaerti"></span></label>
+            <div class="pscell ed ac" data-ac="kin"><label class="k">Relation of kin</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" value="Wife" data-val="Wife"><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+            <label class="pscell type ed"><span class="k">Phone of kin</span><span class="acin"><input class="v" type="text" placeholder="Type phone number" autocomplete="off"></span></label>
+            <div class="pscell ro rohv"><span class="k">Is Dera referred</span><span class="v">Yes</span></div>
+            <div class="pscell ed ac" data-ac="nat"><label class="k">Nationality <span class="req">*</span></label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" value="Indian" data-val="Indian"><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+            <div class="pscell ed ac" data-ac="relig"><label class="k">Religion</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+            <div class="pscell s2 blank" aria-hidden="true"></div>
+            <div class="pscell ed ac" data-ac="occ"><label class="k">Patient occupation</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" value="SEWADAR" data-val="SEWADAR"><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+            <div class="pscell ed ac" data-ac="occ"><label class="k">Father occupation</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+            <div class="pscell ed ac" data-ac="occ"><label class="k">Spouse occupation</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" value="SEWADAR" data-val="SEWADAR"><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+            <div class="pscell ed ac" data-ac="occ"><label class="k">Mother occupation</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
           </div>
         </section>
 
-        <section class="subsec">
+        <section class="psgrid" aria-label="Ward and bed">
           <h3 class="sh">Ward &amp; Bed</h3>
         <div class="tw"><table class="ward">
           <thead><tr><th class="num">#</th><th>Ward <span style="color:var(--crit)">*</span></th><th>Speciality <span style="color:var(--crit)">*</span></th><th>In Dtm</th><th>Bed No</th><th>Transfer Out Dtm</th><th>Action</th></tr></thead>
           <tbody>
-            <tr><td class="num">1</td><td><div class="in">CCU</div></td><td><div class="in">Surgical</div></td><td class="nowrap">23 Nov 2026 15:15</td><td><div class="in empty">—</div></td><td><div class="in empty">—<svg class="i"><use href="#cal"/></svg></div></td><td></td></tr>
-            <tr><td class="num">2</td><td><div class="in">General Male</div></td><td><div class="in">Surgical</div></td><td><div class="in empty">—<svg class="i"><use href="#cal"/></svg></div></td><td><div class="in empty">—</div></td><td><div class="in empty">—<svg class="i"><use href="#cal"/></svg></div></td><td><div class="acts"><button class="btn sm sq" aria-label="Transfer out"><svg class="i"><use href="#out"/></svg></button><button class="btn sm sq danger" aria-label="Remove"><svg class="i"><use href="#trash"/></svg></button></div></td></tr>
+            <tr><td class="num">1</td><td class="ed ac" data-ac="ward" data-label="Ward, row 1"><div class="acin"><input role="combobox" aria-label="Ward, row 1" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" value="CCU" data-val="CCU"><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></td><td class="ed ac" data-ac="spec" data-label="Speciality, row 1"><div class="acin"><input role="combobox" aria-label="Speciality, row 1" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" value="Surgical" data-val="Surgical"><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></td><td class="ro nowrap">23 Nov 2026 15:15</td><td class="ed type"><label class="acin"><input type="text" aria-label="Bed no, row 1" placeholder="Type bed no." autocomplete="off"></label></td><td class="ed type"><label class="acin"><input type="text" aria-label="Transfer out date, row 1" placeholder="DD Mon YYYY" autocomplete="off"><svg class="i"><use href="#cal"/></svg></label></td><td></td></tr>
+            <tr><td class="num">2</td><td class="ed ac" data-ac="ward" data-label="Ward, row 2"><div class="acin"><input role="combobox" aria-label="Ward, row 2" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" value="General Male" data-val="General Male"><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></td><td class="ed ac" data-ac="spec" data-label="Speciality, row 2"><div class="acin"><input role="combobox" aria-label="Speciality, row 2" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" value="Surgical" data-val="Surgical"><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></td><td class="ed type"><label class="acin"><input type="text" aria-label="In date, row 2" placeholder="DD Mon YYYY" autocomplete="off"><svg class="i"><use href="#cal"/></svg></label></td><td class="ed type"><label class="acin"><input type="text" aria-label="Bed no, row 2" placeholder="Type bed no." autocomplete="off"></label></td><td class="ed type"><label class="acin"><input type="text" aria-label="Transfer out date, row 2" placeholder="DD Mon YYYY" autocomplete="off"><svg class="i"><use href="#cal"/></svg></label></td><td><div class="acts"><button class="btn sm sq" aria-label="Transfer out"><svg class="i"><use href="#out"/></svg></button><button class="btn sm sq danger" aria-label="Remove"><svg class="i"><use href="#trash"/></svg></button></div></td></tr>
           </tbody>
         </table></div>
-        <div style="padding:12px 16px;border-top:1px solid var(--line-2)"><button class="btn sm"><svg class="i"><use href="#plus"/></svg>Add ward</button></div>
+        <div style="padding:12px 16px;border-top:1px solid var(--line)"><button class="btn sm"><svg class="i"><use href="#plus"/></svg>Add ward</button></div>
         </section>
       </div>
     </section>
@@ -131,6 +128,12 @@
     </section>
   </div>
 </main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span class="tic"><svg class="i"><use href="#check"/></svg></span>
+  <div><b id="toastT">Visit saved</b><span id="toastM"></span></div>
+  <button class="tx" type="button" aria-label="Dismiss"><svg class="i"><use href="#x"/></svg></button>
+
 
 <script src="assets/app.js"></script>
 </body>

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
-<body>
+<body data-screen="opd">
 <!-- Icon sprite: referenced with <svg class="i"><use href="#name"/></svg> -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
@@ -30,29 +30,32 @@
   <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
   <symbol id="grid" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M4 15h16M10 4v16M15 4v16"/></symbol>
   <symbol id="next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="hist" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6M4 4v4.6h4.6M12 8v4l3 2"/></symbol>
 </svg>
 
 <nav class="review g" aria-label="Screens">
-  <b>Screen</b>
+  <b><a href="index.html" style="color:inherit;text-decoration:none">Screens</a></b>
   <a href="opd-visits.html" aria-current="page">OPD Visits</a>
   <a href="ipd-admissions.html">IPD Admissions</a>
   <a href="doctor-desk-queue.html">Doctor Desk · Queue</a>
   <a href="doctor-desk-patient.html">Doctor Desk · Patient</a>
-  <small>UI refresh: same fields and flows. Sample patients from staging.</small>
+  <a href="patient-search.html">Patient Search</a>
+  <a href="opd-visits-passport-option.html">OPD Visits · Passport option</a>
 </nav>
 
 <header class="appbar g">
   <button class="ib" aria-label="Menu"><svg class="i" style="width:22px;height:22px"><use href="#menu"/></svg></button>
   <span class="brand">MRM</span>
-  <span class="mod">OPD Visits</span>
-  <span class="ctr">Beas Hospital OPD Registration · OPD-Registration BS</span>
+  <span class="mod" id="mod">OPD Visits</span>
+  <span class="ctr" id="ctr">Beas Hospital OPD Registration · OPD-Registration BS</span>
   <span class="mic"><span><svg class="i"><use href="#mic"/></svg></span></span>
   <span class="user">Sarika Arora [MRM_ADM]</span>
   <button class="ib" aria-label="Apps"><svg class="i"><use href="#grid"/></svg></button>
 </header>
 
-<main id="opd" class="g">
+<main id="opd" class="g screen">
   <div class="actbar">
     <button class="btn ghost"><svg class="i"><use href="#note"/></svg>Remarks</button><span class="vs"></span>
     <button class="btn ghost"><svg class="i"><use href="#check"/></svg>Show Approvals</button><span class="vs"></span>
@@ -78,37 +81,34 @@
         <div class="bgrp" aria-label="Print slips"><button class="btn"><svg class="i"><use href="#print"/></svg>Eye OPD Slip</button><button class="btn">PRC+PS</button><button class="btn">PS</button><button class="btn"><svg class="i"><use href="#print"/></svg>OPD Slip</button><button class="btn">PRC</button></div>
         <span class="vsep"></span>
         <button class="btn danger"><svg class="i"><use href="#ban"/></svg>Cancel</button>
-        <button class="btn pri"><svg class="i"><use href="#save"/></svg>Save Visit</button>
+        <button class="btn pri" data-save="Visit saved" data-ref="OPD slip 1600" data-where="room"><svg class="i"><use href="#save"/></svg>Save Visit</button>
       </div>
       <div class="vd">
-        <section class="subsec">
+        <section class="psgrid" aria-label="Patient">
           <h3 class="sh">Patient</h3>
-          <div class="frow c4">
-            <div class="f"><label>Patient Category <span class="req">*</span><svg class="i"><use href="#search"/></svg></label><div class="in">General Public</div></div>
-            <div class="f"><label>Sub Category <svg class="i"><use href="#search"/></svg></label><div class="in empty">Select</div></div>
-            <div class="f"><label>OPD Slip No.</label><div class="in ro">1600</div></div>
-            <div class="f"><label>Visit DateTime</label><div class="in ro nowrap">30 Nov 2026 14:50</div></div>
+          <div class="psrow">
+            <div class="pscell ed ac" data-ac="cat"><label class="k">Patient category <span class="req">*</span></label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" value="General Public" data-val="General Public"><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+            <div class="pscell ed ac" data-ac="sub"><label class="k">Sub category</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+            <div class="pscell ro rohv"><span class="k">OPD slip no.</span><span class="v">1600</span></div>
+            <div class="pscell ro rohv"><span class="k">Visit date &amp; time</span><span class="v">30 Nov 2026 · 14:50</span></div>
+            <div class="pscell ed s2"><span class="k">Is Dera referred</span><div class="psr"><label><input type="radio" name="opdref"> Yes</label><label><input type="radio" name="opdref" checked> No</label></div></div>
+            <div class="pscell ro rohv"><span class="k">Registration date</span><span class="v">20 Jul 2017</span></div>
+            <label class="pscell type ed"><span class="k">Old CR No.</span><input class="v" type="text" placeholder="Type old CR no." autocomplete="off"></label>
+            <div class="pscell ed ac s2" data-ac="plc"><label class="k">PLC checked by</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+            <div class="pscell ed"><span class="k">Booklet issued</span><div class="psr"><label><input type="radio" name="opdbook"> Yes</label><label><input type="radio" name="opdbook" checked> No</label></div></div>
+            <label class="pscell type ed"><span class="k">Delivery No.</span><input class="v" type="text" placeholder="Type delivery no." autocomplete="off"></label>
           </div>
-          <div class="frow c4">
-            <div class="f s2"><label>Referral</label><label class="chk"><input type="checkbox"> Is Dera referred</label></div>
-            <div class="f"><label>Registration Dtm</label><div class="in ro">20 Jul 2017</div></div>
-            <div class="f"><label>Old CR No.</label><div class="in empty">—</div></div>
-          </div>
-          <div class="frow c4">
-            <div class="f s2"><label>PLC Checked By <svg class="i"><use href="#search"/></svg></label><div class="in empty">Select</div></div>
-            <div class="f"><label>Booklet</label><label class="chk"><input type="checkbox"> Booklet Issued</label></div>
-            <div class="f"><label>Delivery No.</label><div class="in empty">—</div></div>
-          </div>
-          <div class="ailm"><h3>MT3M Ailments</h3><span class="empty">None recorded</span><button class="link">Edit</button></div>
+          <div class="psband">MT3M Ailments <button class="link">Edit</button></div>
+          <div class="psnone">None recorded</div>
         </section>
 
-        <section class="subsec rooms">
+        <section class="psgrid" aria-label="OPD room">
           <h3 class="sh">OPD Room <button class="btn sm"><svg class="i"><use href="#plus"/></svg>Add room</button></h3>
-          <div class="frow rm2">
-            <div class="f"><label>#</label><div class="idx">1</div></div>
-            <div class="f"><label>OPD Room <span class="req">*</span><svg class="i"><use href="#search"/></svg></label><div class="in">MED-11 (Medicine)</div></div>
-            <div class="f"><label>Visit Purpose</label><div class="pp" data-pp></div></div>
-            <div class="f"><label>Ref. By Room <svg class="i"><use href="#search"/></svg></label><div class="in empty">Select</div></div>
+          <div class="psrow room">
+            <div class="pscell ro rohv"><span class="k">#</span><span class="v"><span class="idx">1</span></span></div>
+            <div class="pscell ed ac" data-ac="room"><label class="k">OPD room <span class="req">*</span></label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" value="MED-11 (Medicine)" data-val="MED-11 (Medicine)"><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
+            <div class="pscell ed"><span class="k">Visit purpose</span><div class="pp" data-pp></div></div>
+            <div class="pscell ed ac" data-ac="room"><label class="k">Ref. by room</label><div class="acin"><input role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="Select" data-val=""><svg class="i"><use href="#chev"/></svg></div><div class="acpop" role="listbox" hidden></div></div>
           </div>
           <div class="q"><span>New quota <b>0 / 100</b></span><span>Old quota <b>1 / 100</b></span><span>Waiting <b>#1</b></span></div>
         </section>
@@ -124,6 +124,12 @@
     </section>
   </div>
 </main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span class="tic"><svg class="i"><use href="#check"/></svg></span>
+  <div><b id="toastT">Visit saved</b><span id="toastM"></span></div>
+  <button class="tx" type="button" aria-label="Dismiss"><svg class="i"><use href="#x"/></svg></button>
+
 
 <script src="assets/app.js"></script>
 </body>
