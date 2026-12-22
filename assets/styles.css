@@ -1,8 +1,7 @@
-/* MRM UI refresh — shared styles for all four screens.
-   Theme tokens live on :root (light) and are overridden for dark mode below.
-   Font: Inter (Google Fonts), IBM Plex Mono for CR numbers. Primary accent: navy #1E3A8A (--acc tokens); teal #009688 kept for visit-section colours. */
+/* MRM UI refresh: shared styles and theme tokens for every screen */
 :root{color-scheme:light;
-  --acc:#1E3A8A;--acc-hover:#172554;--acc-text:#1E3A8A;--acc-bg:#EFF6FF;
+  --ok:#1B7A47;--ok-bg:#E7F5EC;
+  --acc:#1E3A8A;--acc-hover:#172554;--acc-text:#1E3A8A;--acc-bg:#EFF6FF;--field-hover:#F7FAFF;--ph:#A9B1AF;
   --bg:#EDEFEF;--panel:#FFFFFF;--panel-2:#F5F7F7;--chip:#EEF1F1;--line:#D9DEDD;--line-2:#E9ECEB;
   --ink:#111817;--ink-2:#46504E;--ink-3:#7E8886;
   --brand:#009688;--brand-2:#00796B;--brand-ink:#fff;--brand-bg:#E0F2EF;
@@ -12,12 +11,14 @@
   --f:"Inter","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --shadow:0 1px 2px rgba(16,24,23,.06),0 1px 1px rgba(16,24,23,.04)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
-  --acc:#1E3A8A;--acc-hover:#1E40AF;--acc-text:#93C5FD;--acc-bg:#172340;
+  --ok:#5BC98A;--ok-bg:#16301F;
+  --acc:#1E3A8A;--acc-hover:#1E40AF;--acc-text:#93C5FD;--acc-bg:#172340;--field-hover:#1A2132;--ph:#5F6B68;
   --bg:#121615;--panel:#1B2120;--panel-2:#222927;--chip:#2A3230;--line:#34403D;--line-2:#2B3533;
   --ink:#ECF1F0;--ink-2:#B4C0BD;--ink-3:#82908D;--brand:#0E8A7E;--brand-2:#4DB6AC;--brand-bg:#14332F;
   --link:#7FB3F5;--crit:#F28B82;--crit-bg:#42201E;--warn:#F0BE5A;--warn-bg:#3D3015;--avatar-bg:#4A3A12;--avatar-ink:#FFC757;--sym:#D68AE6;--sym-bg:#3A2340;--dx:#F2B24C;--dx-bg:#3D2E14;--inv:#4DC2B4;--inv-bg:#14332F;--fh:#B9C783;--fh-bg:#2C3320;--shadow:none}}
 :root[data-theme=dark]{color-scheme:dark;
-  --acc:#1E3A8A;--acc-hover:#1E40AF;--acc-text:#93C5FD;--acc-bg:#172340;
+  --ok:#5BC98A;--ok-bg:#16301F;
+  --acc:#1E3A8A;--acc-hover:#1E40AF;--acc-text:#93C5FD;--acc-bg:#172340;--field-hover:#1A2132;--ph:#5F6B68;
   --bg:#121615;--panel:#1B2120;--panel-2:#222927;--chip:#2A3230;--line:#34403D;--line-2:#2B3533;
   --ink:#ECF1F0;--ink-2:#B4C0BD;--ink-3:#82908D;--brand:#0E8A7E;--brand-2:#4DB6AC;--brand-bg:#14332F;
   --link:#7FB3F5;--crit:#F28B82;--crit-bg:#42201E;--warn:#F0BE5A;--warn-bg:#3D3015;--avatar-bg:#4A3A12;--avatar-ink:#FFC757;--sym:#D68AE6;--sym-bg:#3A2340;--dx:#F2B24C;--dx-bg:#3D2E14;--inv:#4DC2B4;--inv-bg:#14332F;--fh:#B9C783;--fh-bg:#2C3320;--shadow:none}
@@ -101,8 +102,9 @@ a.btn{text-decoration:none}
 .f label .req{color:var(--crit)}
 .f label svg{width:13px;height:13px;color:var(--ink-3)}
 .in{min-height:38px;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:8px 11px;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.in::placeholder,input::placeholder{color:var(--ph);opacity:1}
 .in.ro{background:var(--panel-2);border-style:dashed}
-.in.empty{color:var(--ink-3);font-weight:400}
+.in.empty{color:var(--ph);font-weight:400}
 .in svg{width:15px;height:15px;color:var(--ink-3)}
 .chk{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:500;cursor:pointer;min-height:38px;align-self:end}
 .chk input{width:18px;height:18px;accent-color:var(--acc);margin:0}
@@ -253,6 +255,330 @@ td .cr{font-size:12px}
 .visit .tbox td .rm:focus{border-color:var(--c)}
 .lv .row[data-sec] span:first-child{display:flex;align-items:center;gap:8px}
 .lv .row[data-sec] span:first-child::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+
+/* OPD Visits, passport option: one bordered grid of cells (grey label above, value below, no boxes),
+   grey ID bars and section bands inside the grid, and a side list with round photos and category badges */
+.psl{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px;align-items:start}
+.psl>.stackv{padding:0}
+.psgrid{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.psbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 14px;background:var(--panel-2);border-bottom:1px solid var(--line);font-size:13px;font-weight:700}
+.psbar .mut{font-weight:500;color:var(--ink-2)}
+.psband{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 14px;min-height:40px;background:var(--panel-2);border-block:1px solid var(--line);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+.psband .btn,.psband .link{text-transform:none;letter-spacing:0}
+/* cell lines are the 1px gaps of the grid showing its background, so they stay visible on white and grey cells alike */
+.psrow{--cols:4;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-flow:row dense;gap:1px;background:var(--line)}
+.psrow.c3{--cols:3}
+.psrow.room{grid-template-columns:56px minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1fr)}
+.pscell{padding:10px 14px 12px;display:grid;gap:8px;align-content:start;min-height:70px;background:var(--panel)}
+.pscell.s2{grid-column:span 2}
+.pscell.sall{grid-column:1/-1}
+.pscell .k{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);display:flex;gap:4px}
+.pscell .k .req{color:var(--crit)}
+.pscell .v{font-size:14px;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
+.pscell .v small{display:block;font-size:12.5px;color:var(--ink-2);font-weight:400}
+.pscell .v.empty{color:var(--ph);font-weight:400}
+.pscell .v.sel{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+.pscell:has(.v.sel){cursor:pointer;transition:background .12s}
+.pscell .v.sel svg{width:14px;height:14px;color:var(--ink-3);flex:none}
+.pscell:has(.v.sel):hover{background:var(--field-hover)}
+.pscell:hover .v.sel svg{color:var(--acc-text)}
+.pscell .v.name{font-size:17px;font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+.pscell .idx{min-height:0;height:30px}
+/* typeable cell: the cell itself is the field; hover tints it, focus draws a navy line along its bottom edge */
+.pscell.type{cursor:text;transition:background .12s}
+.pscell.type:hover{background:var(--field-hover)}
+.pscell.type:focus-within{background:var(--panel);box-shadow:inset 0 -2px 0 var(--acc)}
+.pscell.type:focus-within .k{color:var(--acc-text)}
+.pscell.type input{border:0;outline:none;background:transparent;padding:0;margin:0;width:100%;font:inherit;font-size:14px;font-weight:500;line-height:1.35;color:var(--ink)}
+.pscell.type input::placeholder{color:var(--ph);font-weight:400}
+/* every editable cell: light blue on hover; while editing, a navy line along its bottom edge and a navy label */
+.pscell.ed{cursor:pointer;transition:background .12s}
+.pscell.ed:hover{background:var(--field-hover)}
+.pscell.ed:focus{outline:none}
+.psgrid .pscell.ed:focus-within{background:var(--panel);box-shadow:inset 0 -2px 0 var(--acc)}
+.psgrid .pscell.ed:focus-within .k{color:var(--acc-text)}
+.psgrid .pscell.ed:focus-within .v.sel svg{color:var(--acc-text)}
+/* read-only cells, two options switched from the action bar: 1 greys the text, 2 greys the whole cell */
+[data-ro=text] .pscell.ro .v{color:var(--ink-3)}
+[data-ro=cell] .pscell.ro{background:var(--chip)}
+[data-ro=cell] .pscell.ro .v{color:var(--ink-2)}
+.pscell.ro{cursor:default}
+/* Sub category: type-ahead dropdown. Opens on click with a 'start typing' hint; typing fills it with matches */
+.pscell.ac{cursor:text}
+.ac .acin{display:flex;align-items:center;gap:8px}
+.ac input{border:0;outline:none;background:transparent;padding:0;margin:0;width:100%;font:inherit;font-size:14px;font-weight:500;line-height:1.35;color:var(--ink)}
+.ac input::placeholder{color:var(--ph);font-weight:400}
+.ac .acin svg{width:14px;height:14px;color:var(--ink-3);flex:none;transition:transform .15s}
+.ac.open .acin svg{transform:rotate(180deg);color:var(--acc-text)}
+.acpop{position:fixed;z-index:50;background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 6px 6px;box-shadow:0 10px 24px -10px rgba(16,24,23,.3);max-height:288px;overflow:auto;padding:4px 0}
+.acpop .hint{display:flex;align-items:center;gap:8px;padding:12px 14px;color:var(--ink-3);font-size:13px}
+.acpop .hint svg{width:15px;height:15px}
+.acpop .cnt{padding:6px 14px 4px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3)}
+.acpop .opt{padding:9px 14px;font-size:13.5px;font-weight:500;cursor:pointer}
+.acpop .opt:hover,.acpop .opt[aria-selected=true]{background:var(--acc-bg);color:var(--acc-text)}
+.acpop .opt.cur{font-weight:700}
+.acpop .opt.cur::after{content:"✓";float:right;color:var(--acc-text)}
+.acpop .hint.nf{align-items:flex-start;color:var(--ink-2)}
+.acpop .hint.nf svg{color:var(--crit);margin-top:1px}
+.acpop .hint.nf b{display:block;color:var(--crit);font-weight:700;margin-bottom:2px}
+.acpop .opt mark{background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+@media(prefers-reduced-motion:reduce){.ac .acin svg{transition:none}}
+/* read-only cells that keep a dark value and turn grey on hover (OPD Visits, and Visit date & time on the passport option) */
+.pscell.ro.rohv{transition:background .12s}
+.psgrid .pscell.ro.rohv .v{color:var(--ink)}
+.pscell.ro.rohv:hover{background:var(--chip)}
+.pscell .v .idx{display:inline-grid;min-height:0;width:30px;height:30px}
+/* OPD Visits form: section headers sit inside the bordered grid */
+.vd .psgrid>.sh{border-radius:0}
+.vd>.psgrid{align-self:start}
+/* OPD room grid: # spans both rows; OPD room and Ref. by room side by side; Visit purpose gets the full second row */
+#opd .psrow.room{grid-template-columns:48px minmax(0,1fr) minmax(0,1fr)}
+#opd .psrow.room>.pscell:first-child{grid-row:1/3}
+#opd .psrow.room>.pscell:nth-child(3){grid-column:2/-1;grid-row:2}
+@media(max-width:600px){
+  #opd .psrow.room{grid-template-columns:minmax(0,1fr)}
+  #opd .psrow.room>.pscell:nth-child(3){grid-column:auto;grid-row:auto}
+}
+.seg{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--ink-3)}
+.seg span{margin-right:4px;white-space:nowrap}
+.seg button{border:1px solid var(--line);background:var(--panel);color:var(--ink-2);border-radius:6px;padding:5px 10px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.psr{display:flex;gap:20px;flex-wrap:wrap}
+.psr label{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:500;cursor:pointer}
+.psr input{width:17px;height:17px;margin:0;accent-color:var(--acc)}
+.psgrid .q{display:flex;gap:10px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--line)}
+.psnone{padding:12px 14px;color:var(--ink-3);font-size:13.5px}
+.psid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:20px;align-items:start}
+.psph{display:grid;justify-items:center;align-content:start;gap:6px;padding-top:4px}
+.psph small{font-size:10.5px;color:var(--ink-3);white-space:nowrap}
+[data-cat=gen]{--rc:var(--acc)}
+[data-cat=dera]{--rc:var(--brand)}
+[data-cat=staff]{--rc:var(--warn)}
+.av.ring{box-shadow:0 0 0 2px var(--rc)}
+.badge{position:relative;margin-top:-14px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--rc);border-radius:4px;padding:2px 8px;white-space:nowrap}
+[data-cat=staff] .badge{color:var(--panel)}
+.pslist .psv{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:14px 16px;border-bottom:1px solid var(--line-2);cursor:pointer}
+.pslist .psv:last-child{border-bottom:0}
+.pslist .psv:hover{background:var(--acc-bg)}
+.psv .psph{gap:0;padding-top:0}
+.psv .av{width:52px;height:52px;font-size:16px}
+.psv .badge{margin-top:-9px;font-size:9.5px;padding:1px 6px}
+.psv b{font-size:13.5px;font-weight:700;text-transform:uppercase;margin-right:6px}
+.psv .cr{font-size:11.5px}
+.psv small{display:block;color:var(--ink-2);font-size:12.5px;margin-top:3px}
+.psv .k{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);margin-top:8px}
+.psv .t{font-size:13px;font-weight:600}
+@media(max-width:1200px){.psl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+  .psrow,.psrow.c3,.psrow.c5{--cols:2}
+  .pscell.s2{grid-column:1/-1}
+  .psrow.room{grid-template-columns:56px minmax(0,1fr)}
+  .psrow.room .pscell:nth-child(n+3){grid-column:1/-1}
+}
+@media(max-width:600px){
+  .psrow,.psrow.c3,.psrow.c5{--cols:1}
+  .psrow.room{grid-template-columns:minmax(0,1fr)}
+  .psrow.room .pscell:first-child{display:none}
+  .psid{grid-template-columns:minmax(0,1fr)}
+  .psid>.psph{justify-items:start}
+}
+
+/* IPD: typeable cells with an icon (dates), and Ward & Bed table cells that behave like passport cells */
+.pscell.type .acin{display:flex;align-items:center;gap:8px}
+.pscell.type .acin svg,.ward td.ed .acin svg{width:14px;height:14px;color:var(--ink-3);flex:none}
+.pscell.type:focus-within .acin svg{color:var(--acc-text)}
+.vd .psgrid .tw{border:0}
+.ward td{white-space:nowrap}
+.ward tbody tr:hover td{background:transparent}
+/* vertical cell lines, as in the passport grid */
+.ward th+th,.ward td+td{border-left:1px solid var(--line)}
+.ward td{border-bottom-color:var(--line)}
+.ward td.ed{min-width:150px;cursor:pointer;transition:background .12s}
+.ward td.ed.type{cursor:text}
+.ward td.ed:hover{background:var(--field-hover)}
+.ward td.ed:focus-within{background:var(--panel);box-shadow:inset 0 -2px 0 var(--acc)}
+.ward td.ro{transition:background .12s}
+.ward td.ro:hover{background:var(--chip)}
+.ward td .acin{display:flex;align-items:center;gap:8px;cursor:inherit}
+.ward td .acin input{border:0;outline:none;background:transparent;padding:0;margin:0;width:100%;min-width:0;font:inherit;font-size:13.5px;font-weight:500;color:var(--ink)}
+.ward td .acin input::placeholder{color:var(--ph);font-weight:400}
+.ward td.ac.open .acin svg{transform:rotate(180deg);color:var(--acc-text)}
+.ward td.ed:focus-within .acin svg{color:var(--acc-text)}
+@media(max-width:900px){.psrow>.pscell.blank{display:none}}
+
+/* date fields: a calendar opens under the cell; typing a date works too and is tidied to 'DD Mon YYYY' when you leave */
+.acpop.dp{width:288px;max-height:none;overflow:visible;padding:10px 10px 8px}
+.dph{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.dph b{font-size:13.5px;font-weight:700}
+.dph button,.dpf button{border:0;background:transparent;border-radius:6px;cursor:pointer;color:var(--ink-2);font-weight:600}
+.dph button{width:30px;height:30px;display:grid;place-items:center}
+.dph button:hover,.dpf button:hover{background:var(--acc-bg);color:var(--acc-text)}
+.dph button svg{width:15px;height:15px}
+.dpw,.dpg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.dpw span{font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--ink-3);padding:4px 0}
+.dpg button{height:34px;border:0;border-radius:6px;background:transparent;font-size:13px;font-weight:500;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.dpg button.out{color:var(--ink-3)}
+.dpg button:hover{background:var(--acc-bg);color:var(--acc-text)}
+.dpg button.today{box-shadow:inset 0 0 0 1px var(--acc)}
+.dpg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.dpg button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.dpt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line-2);font-size:12px;font-weight:600;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
+.dpt input{border:1px solid var(--line);border-radius:6px;padding:4px 8px;font:inherit;font-size:13.5px;text-transform:none;letter-spacing:0;color:var(--ink);background:var(--panel)}
+.dpt input:focus{outline:none;border-color:var(--acc)}
+.dpf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line-2)}
+.dpf span{font-size:11.5px;color:var(--ink-3)}
+.dpf button{padding:5px 10px;font-size:12.5px;color:var(--acc-text)}
+.dpbad{color:var(--crit)!important}
+.acpop.dp.up{border-top:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0}
+[data-date].open .acin svg,[data-date]:focus-within .acin svg{color:var(--acc-text)}
+
+/* ===== Patient Search ===== */
+.srch-card kbd{font:inherit;font-size:11px;font-weight:600;opacity:.75;margin-left:2px}
+.srow{--cols:6}
+.pscell.s3{grid-column:span 3}
+.srch-card[data-mode=basic] .advwrap{display:none}
+.advwrap{padding-top:0}
+/* advanced grid: same rows as the original screen (6 units per row; fillers close rows 1 and 5) */
+.srow{grid-auto-flow:row}
+.pscell.fill.r1{grid-column:span 3}
+.pscell.fill.r5{grid-column:span 2}
+@media(max-width:1200px){.pscell.fill.r1{display:none}.pscell.fill.r5{grid-column:span 3}}
+@media(max-width:900px){.pscell.fill.r5{grid-column:span 1}}
+@media(max-width:600px){.pscell.fill.r5{display:none}}
+/* Patient Search bar: scan, CR No and Full name, buttons beside them */
+.srch-card .search{grid-template-columns:minmax(170px,230px) minmax(140px,190px) minmax(220px,360px) auto}
+@media(max-width:1200px){.srch-card .search{grid-template-columns:minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.4fr)}.srch-card .sbtns{grid-column:1/-1}}
+@media(max-width:700px){.srch-card .search{grid-template-columns:minmax(0,1fr)}}
+.pscell.fill{background:var(--panel)}
+.res-empty{display:flex;gap:12px;align-items:flex-start;padding:22px 18px;color:var(--ink-2);font-size:13.5px}
+.res-empty>svg{width:20px;height:20px;color:var(--acc-text);margin-top:1px}
+.res-empty b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.res-empty.none{display:block;padding:0}
+.nores{display:grid;justify-items:center;text-align:center;gap:8px;padding:40px 20px 44px}
+.nr-ic{width:56px;height:56px;border-radius:50%;background:var(--acc-bg);color:var(--acc-text);display:grid;place-items:center;margin-bottom:4px}
+.nr-ic svg{width:26px;height:26px}
+.nores h3{margin:0;font-size:16px;font-weight:700;color:var(--ink)}
+.nores p{margin:0;max-width:440px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.nr-b{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.pager{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.pager>*{flex:none}
+.pager label{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pager .btn:disabled{opacity:.45;cursor:default;background:var(--panel)}
+.pager #resPg{white-space:nowrap;padding-inline:4px}
+table.res td{white-space:nowrap;vertical-align:middle}
+/* results: photo, then name with the person code under it */
+table.res .who-cell{display:flex;align-items:center;gap:12px}
+table.res .who-cell b{display:block;font-size:14px;font-weight:700;margin-bottom:3px}
+table.res .rav{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:13.5px;font-weight:700;background:var(--avatar-bg);color:var(--avatar-ink);box-shadow:0 0 0 2px var(--panel),0 0 0 3px var(--line)}
+table.res .rav[data-g=m]{background:var(--acc-bg);color:var(--acc-text)}
+.rav.ph,.av.ph{overflow:hidden;padding:0}
+.rav.ph svg,.av.ph svg,.rav.ph img,.av.ph img{width:100%;height:100%;display:block;object-fit:cover}
+table.res td.mono{font-family:var(--mono);font-size:12.5px;color:var(--ink-2)}
+table.res td.addr{max-width:300px;overflow:hidden;text-overflow:ellipsis}
+table.res th.act,table.res td.act{position:sticky;right:0;background:var(--panel);box-shadow:-1px 0 0 var(--line-2)}
+table.res tbody tr:hover td.act{background:var(--acc-bg)}
+table.res th.act{background:var(--panel-2)}
+table.res .idc{display:inline-block;background:var(--chip);border:1px solid var(--line-2);border-radius:4px;padding:1px 7px;color:var(--ink)}
+table.res .muted{color:var(--ink-3)}
+table.res th.act,table.res td.act{width:1%;text-align:right}
+table.res tbody tr{cursor:pointer}
+table.res tbody tr:hover .who-cell b{color:var(--acc-text)}
+table.res tbody tr:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+table.res .view{color:var(--acc-text)}
+/* ===== Add Patient drawer ===== */
+body.lock{overflow:hidden}
+.scrim{position:fixed;inset:0;z-index:39;background:rgba(10,18,40,.38);animation:fade .2s ease-out}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:40;width:min(1480px,100vw);background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto;box-shadow:-18px 0 40px -18px rgba(10,18,40,.45);animation:slidein .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes slidein{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:var(--panel);color:var(--ink);border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:17px;font-weight:700;color:var(--ink)}
+.dh span{font-size:12.5px;color:var(--ink-2)}
+.dh .req{color:var(--crit)}
+.dh .dx{color:var(--ink-2)}
+.dh .dx:hover{background:var(--chip);color:var(--ink)}
+.db{overflow:auto;padding:16px 20px 20px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-content:start}
+.dcol{display:grid;gap:14px;align-content:start}
+/* Side by side: both columns share one grid, so Other details matches Primary information's height
+   and Identity proof starts level with Family details */
+@media(min-width:1301px){
+  .dcol{display:contents}
+  .db{grid-auto-rows:max-content}
+  .db>.dcol>*{grid-column:1}
+  .db [aria-label="Primary information"]{grid-row:1}
+  .db [aria-label="Family details"]{grid-row:2}
+  .db [aria-label="Address"]{grid-row:3}
+  .db [aria-label="Passport details"]{grid-row:4}
+  .db .extra{grid-row:5}
+  .db [aria-label="Other details"]{grid-column:2;grid-row:1;display:grid;grid-template-rows:auto 1fr}
+  .db [aria-label="Identity proof"]{grid-column:2;grid-row:2 / span 4;align-self:start}
+}
+
+.psrow.c2{--cols:2}
+.psrow.c1{--cols:1}
+/* Primary information shares Family details' 4 columns: photo fills column 1, fields fill columns 2-4 */
+/* Primary information, Family details and Address share 5 equal columns, so every column lines up across the three tables */
+.psrow.c5{--cols:5}
+.pinfo>.photo{grid-column:1;grid-row:span 3}
+.photo{background:var(--panel);display:grid;justify-items:center;align-content:center;gap:10px;padding:14px 10px}
+.photo .btn{justify-content:center;padding:0 12px;font-size:12.5px;gap:6px}
+.photo .btn svg{width:14px;height:14px}
+.nophoto{width:132px;height:150px;border:1px dashed var(--line);border-radius:8px;background:var(--panel-2);display:grid;place-items:center;align-content:center;gap:4px;color:var(--ink-3);font-size:12px;font-weight:600}
+.nophoto svg{width:40px;height:40px;stroke-width:1.4}
+.extra>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.extra>summary::-webkit-details-marker{display:none}
+.extra>summary svg{width:16px;height:16px;transition:transform .15s}
+.extra[open]>summary svg{transform:rotate(180deg)}
+.extra>summary:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.df{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:12px 20px;background:var(--panel);border-top:1px solid var(--line)}
+.dmsg{margin-right:auto;font-size:13px;font-weight:600;color:var(--crit)}
+.pscell.err{box-shadow:inset 0 -2px 0 var(--crit)}
+.pscell.err .k{color:var(--crit)!important}
+.pscell.err::after{content:"Required";font-size:11.5px;font-weight:600;color:var(--crit)}
+#apCalc{color:var(--acc-text);font-weight:600}
+.drawer .psr{gap:6px 8px}
+.drawer .psr label{gap:5px;font-size:13.5px}
+.drawer .psr input{width:16px;height:16px}
+/* Yes / No / NA in the drawer: one compact segmented button so it fits a single line */
+.drawer .psr.tri{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;width:max-content;max-width:100%;background:var(--panel)}
+.drawer .psr.tri label{position:relative;gap:0;padding:4px 11px;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:background .12s}
+.drawer .psr.tri label+label{border-left:1px solid var(--line)}
+.drawer .psr.tri input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.drawer .psr.tri label:hover{background:var(--acc-bg);color:var(--acc-text)}
+.drawer .psr.tri label:has(input:checked){background:var(--acc);color:#fff}
+.drawer .psr.tri label:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:-2px}
+.drawer .pscell{padding-inline:10px}
+@media(max-width:1200px){.srow{--cols:4}}
+@media(max-width:1300px){.db{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+  .srow{--cols:2}
+  .pscell.s3{grid-column:1/-1}
+  .psrow.c5{--cols:2}
+  .pinfo>.photo{grid-column:1/-1;grid-row:auto}
+  .photo{grid-auto-flow:column;justify-content:start;align-items:center}
+  .nophoto{width:84px;height:92px}
+}
+@media(max-width:600px){
+  .srow,.psrow.c2{--cols:1}
+  .pinfo>.pscell.fill{display:none}
+  .psrow.c5{--cols:1}
+  .db{padding:12px}
+  .dh,.df{padding-inline:14px}
+}
+@media(prefers-reduced-motion:reduce){.drawer,.scrim{animation:none}}
+
+/* success message after Save Visit: slides in at the top right under the app bar, closes itself after 5s */
+.toast{position:fixed;top:64px;right:16px;z-index:60;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;width:min(380px,calc(100vw - 32px));padding:12px 12px 12px 14px;background:var(--panel);border:1px solid color-mix(in srgb,var(--ok) 35%,var(--line));border-left:4px solid var(--ok);border-radius:8px;box-shadow:0 12px 28px -10px rgba(16,24,23,.35);animation:toastin .22s ease-out}
+.toast .tic{width:26px;height:26px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center}
+.toast .tic svg{width:15px;height:15px;stroke-width:2.6}
+.toast b{display:block;font-size:14px;font-weight:700;color:var(--ink)}
+.toast #toastM{display:block;font-size:13px;color:var(--ink-2);margin-top:2px}
+.toast .tx{border:0;background:transparent;color:var(--ink-3);padding:4px;border-radius:4px;cursor:pointer;display:grid}
+.toast .tx:hover{background:var(--chip);color:var(--ink)}
+.toast .tx svg{width:14px;height:14px}
+@keyframes toastin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.toast{animation:none}}
+.btn.pri.done{background:var(--ok);border-color:var(--ok)}
 
 /* change notes */
 .notes{margin-top:4px}
